@@ -1,0 +1,265 @@
+=== 0. HARDWARE & BUILD ===
+name, driver_version, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA GeForce RTX 5090, 595.112.07, 32607 MiB, 3090 MHz, 14001 MHz
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+   Compiling inkmk v0.1.0 (/workspace/inkmk)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1m 20s
+
+=== 1. CORRECTNESS CERTIFICATION SUITE ===
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 5.20s (w12=true, draft=false)
+arith  44 steps: argmax mismatches  1, max |dlogprob| (top, > -12) = 1.908 [first diff step 30: got 196984 (lp=-0.820) vs golden 196980 (lp=-0.919)]
+code   64 steps: argmax mismatches  4, max |dlogprob| (top, > -12) = 2.153 [first diff step 17: got 150078 (lp=-0.429) vs golden 170289 (lp=-1.124)]
+prose  64 steps: argmax mismatches  3, max |dlogprob| (top, > -12) = 2.783 [first diff step 4: got 171960 (lp=-0.566) vs golden 159306 (lp=-0.843)]
+think  64 steps: argmax mismatches  3, max |dlogprob| (top, > -12) = 5.365 [first diff step 31: got 68026 (lp=-0.647) vs golden 68052 (lp=-0.741)]
+TOTAL  236 steps: argmax mismatches 11/236
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 4.60s (w12=true, draft=false)
+w12check T=1: 200058 logits compared, 0 bit differences, max_abs=0e0
+w12check T=8: 1600464 logits compared, 0 bit differences, max_abs=0e0
+W12 BIT-IDENTICAL
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 5.30s (w12=true, draft=false)
+headcheck: 15 rows across T=[1, 2, 4, 8, 16] temps=[0.0, 0.6, 1.0, 2.0]: greedy_diff=0, sample_diff=0
+TWO-STAGE HEAD IDENTICAL
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 4.27s (w12=true, draft=false)
+batchcheck T= 2 vs T=1 (48 toks): greedy_diff=0, sample_diff=0
+batchcheck T= 4 vs T=1 (48 toks): greedy_diff=0, sample_diff=0
+batchcheck T= 8 vs T=1 (48 toks): greedy_diff=0, sample_diff=0
+batchcheck T=16 vs T=1 (48 toks): greedy_diff=0, sample_diff=0
+--- speccheck CODE ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.68s (w12=true, draft=true)
+speccheck temp=0.0 seed=42: len=(256,256) diffs=0 None | no-spec=218.6 tok/s vs spec=312.2 tok/s (1.43x) | 2.14 tok/step (119 steps, draft=0.53ms/step verify=6.33ms/step, acc=136/307, tree_steps=0, alt_hits=0, compactions=0, copy_steps=1 copy_acc=0)
+speccheck temp=0.6 seed=42: len=(256,256) diffs=0 None | no-spec=218.5 tok/s vs spec=320.3 tok/s (1.47x) | 2.43 tok/step (105 steps, draft=0.52ms/step verify=7.06ms/step, acc=150/391, tree_steps=0, alt_hits=0, compactions=0, copy_steps=1 copy_acc=0)
+SPECULATIVE OUTPUT 100% BIT-IDENTICAL
+--- speccheck PROSE ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.68s (w12=true, draft=true)
+speccheck temp=0.0 seed=42: len=(256,256) diffs=0 None | no-spec=218.0 tok/s vs spec=261.1 tok/s (1.20x) | 1.63 tok/step (156 steps, draft=0.53ms/step verify=5.73ms/step, acc=99/230, tree_steps=0, alt_hits=0, compactions=0, copy_steps=0 copy_acc=0)
+speccheck temp=0.6 seed=42: len=(256,256) diffs=0 None | no-spec=217.9 tok/s vs spec=253.2 tok/s (1.16x) | 1.78 tok/step (143 steps, draft=0.53ms/step verify=6.51ms/step, acc=112/377, tree_steps=0, alt_hits=0, compactions=0, copy_steps=1 copy_acc=2)
+SPECULATIVE OUTPUT 100% BIT-IDENTICAL
+--- speccheck MATH ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.24s (w12=true, draft=true)
+speccheck temp=0.0 seed=42: len=(256,256) diffs=0 None | no-spec=217.8 tok/s vs spec=304.6 tok/s (1.40x) | 2.20 tok/step (116 steps, draft=0.53ms/step verify=6.68ms/step, acc=139/406, tree_steps=0, alt_hits=0, compactions=0, copy_steps=0 copy_acc=0)
+speccheck temp=0.6 seed=42: len=(256,256) diffs=0 None | no-spec=217.6 tok/s vs spec=313.9 tok/s (1.44x) | 2.28 tok/step (112 steps, draft=0.53ms/step verify=6.72ms/step, acc=143/385, tree_steps=0, alt_hits=0, compactions=0, copy_steps=0 copy_acc=0)
+SPECULATIVE OUTPUT 100% BIT-IDENTICAL
+--- speccheck EDIT ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.20s (w12=true, draft=true)
+speccheck temp=0.0 seed=42: len=(256,256) diffs=0 None | no-spec=203.8 tok/s vs spec=387.3 tok/s (1.90x) | 3.19 tok/step (80 steps, draft=0.51ms/step verify=7.71ms/step, acc=175/348, tree_steps=0, alt_hits=0, compactions=0, copy_steps=6 copy_acc=29)
+speccheck temp=0.6 seed=42: len=(256,256) diffs=0 None | no-spec=202.8 tok/s vs spec=334.8 tok/s (1.65x) | 2.74 tok/step (93 steps, draft=0.53ms/step verify=7.66ms/step, acc=162/391, tree_steps=0, alt_hits=0, compactions=0, copy_steps=4 copy_acc=26)
+SPECULATIVE OUTPUT 100% BIT-IDENTICAL
+
+=== 2. MICROBENCHMARKS (draftbench + steptime) ===
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 6.28s (w12=true, draft=true)
+--- draftbench (ctx=512, anchor=1, iters=50) ---
+  nd=4 tree=false temp=0.0 commit=0: median  0.480 ms | mean  0.482 p10  0.473 p90  0.491 | n_a=4 has_b=0 n_b=0 a0=(68014,0.90) alt0=(200008,0.06)
+  nd=7 tree=false temp=0.0 commit=0: median  0.525 ms | mean  0.523 p10  0.517 p90  0.528 | n_a=7 has_b=0 n_b=0 a0=(68014,0.90) alt0=(200008,0.06)
+  nd=7 tree=true  temp=0.0 commit=0: median  0.516 ms | mean  0.518 p10  0.515 p90  0.525 | n_a=7 has_b=0 n_b=0 a0=(68014,0.90) alt0=(200008,0.06)
+  nd=7 tree=true  temp=0.0 commit=3: median  0.549 ms | mean  0.549 p10  0.548 p90  0.553 | n_a=7 has_b=1 n_b=5 a0=(200008,0.72) alt0=(200001,0.13)
+  nd=7 tree=true  temp=0.6 commit=0: median  0.535 ms | mean  0.538 p10  0.531 p90  0.543 | n_a=7 has_b=1 n_b=5 a0=(200008,0.84) alt0=(200001,0.16)
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 4.58s (w12=true, draft=false)
+--- steptime: w12=true head_mode=2 ctx=512 ---
+  T= 1: median  4.868 ms ( 205.4 tok/s @1,  205.4 tok/s @T) | mean  4.869 p10  4.861 p90  4.879
+  T= 2: median  5.850 ms ( 170.9 tok/s @1,  341.9 tok/s @T) | mean  5.845 p10  5.805 p90  5.891
+  T= 3: median  6.211 ms ( 161.0 tok/s @1,  483.0 tok/s @T) | mean  6.215 p10  6.132 p90  6.304
+  T= 4: median  6.588 ms ( 151.8 tok/s @1,  607.1 tok/s @T) | mean  6.583 p10  6.487 p90  6.715
+  T= 5: median  6.958 ms ( 143.7 tok/s @1,  718.6 tok/s @T) | mean  6.970 p10  6.847 p90  7.117
+  T= 6: median  7.293 ms ( 137.1 tok/s @1,  822.7 tok/s @T) | mean  7.256 p10  7.108 p90  7.402
+  T= 7: median  7.639 ms ( 130.9 tok/s @1,  916.4 tok/s @T) | mean  7.593 p10  7.401 p90  7.718
+  T= 8: median  7.874 ms ( 127.0 tok/s @1, 1016.0 tok/s @T) | mean  7.825 p10  7.620 p90  7.956
+  T=16: median  9.894 ms ( 101.1 tok/s @1, 1617.1 tok/s @T) | mean  9.893 p10  9.700 p90 10.126
+
+--- steptime: w12=true head_mode=1 ctx=512 ---
+  T= 1: median  5.120 ms ( 195.3 tok/s @1,  195.3 tok/s @T) | mean  5.122 p10  5.116 p90  5.132
+
+=== 3. HEAD-TO-HEAD BENCHMARKS (512 tokens, --effort high, same RTX 5090) ===
+--- [A] CODE (NO-SPEC, temp=0) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: ready — 20.10 GiB used, 11.25 GiB free
+inkmk: loaded 822 tensors (18.89 GB) in 3.88s (w12=true, draft=false)
+[inkmk] run 1/5: prompt=27 toks (20.1ms) | gen=511 toks in 2.389s = 213.9 tok/s (4.68 ms/tok) [no-spec w12=true head=2 temp=0]
+[inkmk] run 2/5: prompt=27 toks (19.6ms) | gen=511 toks in 2.390s = 213.8 tok/s (4.68 ms/tok) [no-spec w12=true head=2 temp=0]
+[inkmk] run 3/5: prompt=27 toks (19.6ms) | gen=511 toks in 2.393s = 213.6 tok/s (4.68 ms/tok) [no-spec w12=true head=2 temp=0]
+[inkmk] run 4/5: prompt=27 toks (19.6ms) | gen=511 toks in 2.408s = 212.2 tok/s (4.71 ms/tok) [no-spec w12=true head=2 temp=0]
+[inkmk] run 5/5: prompt=27 toks (19.6ms) | gen=511 toks in 2.392s = 213.6 tok/s (4.68 ms/tok) [no-spec w12=true head=2 temp=0]
+[inkmk] SUMMARY (5 runs): median=213.6 tok/s | mean=213.4 p10=212.2 p90=213.9
+[kuroshio no-spec run 1/3] prompt 27 tokens in 0.03s (858 tok/s); 511 tokens decoded at 163.6 tok/s
+[kuroshio no-spec run 2/3] prompt 27 tokens in 0.03s (1071 tok/s); 511 tokens decoded at 163.7 tok/s
+[kuroshio no-spec run 3/3] prompt 27 tokens in 0.04s (752 tok/s); 511 tokens decoded at 163.4 tok/s
+--- [B] CODE (SPEC, temp=0) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 5.17s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=27 toks (20.1ms) | gen=511 toks in 1.478s = 345.7 tok/s (2.89 ms/tok) | 2.43 tok/step (210 steps, draft=0.52ms verify=6.51ms, acc=301/588, tree=0, alt=0, comp=0, copy=3/2)
+[inkmk] run 2/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.483s = 344.5 tok/s (2.90 ms/tok) | 2.43 tok/step (210 steps, draft=0.54ms verify=6.52ms, acc=301/589, tree=0, alt=0, comp=0, copy=3/2)
+[inkmk] run 3/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.482s = 344.9 tok/s (2.90 ms/tok) | 2.43 tok/step (210 steps, draft=0.53ms verify=6.53ms, acc=301/591, tree=0, alt=0, comp=0, copy=3/2)
+[inkmk] run 4/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.482s = 344.9 tok/s (2.90 ms/tok) | 2.43 tok/step (210 steps, draft=0.53ms verify=6.53ms, acc=301/591, tree=0, alt=0, comp=0, copy=3/2)
+[inkmk] run 5/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.480s = 345.2 tok/s (2.90 ms/tok) | 2.43 tok/step (210 steps, draft=0.53ms verify=6.52ms, acc=301/588, tree=0, alt=0, comp=0, copy=3/2)
+[inkmk] SUMMARY (5 runs): median=344.9 tok/s | mean=345.0 p10=344.5 p90=345.7
+[kuroshio spec temp=0 run 1/3]
+prompt 27 tokens in 0.03s (992 tok/s); 511 tokens decoded at 300.3 tok/s
+speculation: 184 steps, 3.46 drafts verified/step, 1.80 accepted/step, 2.78 tokens/step, 9.25 ms/step
+[kuroshio spec temp=0 run 2/3]
+prompt 27 tokens in 0.03s (849 tok/s); 511 tokens decoded at 297.9 tok/s
+speculation: 184 steps, 3.46 drafts verified/step, 1.80 accepted/step, 2.78 tokens/step, 9.32 ms/step
+[kuroshio spec temp=0 run 3/3]
+prompt 27 tokens in 0.03s (1000 tok/s); 511 tokens decoded at 300.1 tok/s
+speculation: 184 steps, 3.46 drafts verified/step, 1.80 accepted/step, 2.78 tokens/step, 9.25 ms/step
+--- [C] CODE (SPEC, temp=0.6, seed=42) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.13s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=27 toks (20.2ms) | gen=511 toks in 1.595s = 320.4 tok/s (3.12 ms/tok) | 2.40 tok/step (213 steps, draft=0.53ms verify=6.96ms, acc=298/704, tree=0, alt=0, comp=0, copy=0/1)
+[inkmk] run 2/5: prompt=27 toks (19.8ms) | gen=511 toks in 1.595s = 320.4 tok/s (3.12 ms/tok) | 2.40 tok/step (213 steps, draft=0.53ms verify=6.96ms, acc=298/704, tree=0, alt=0, comp=0, copy=0/1)
+[inkmk] run 3/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.592s = 321.0 tok/s (3.12 ms/tok) | 2.41 tok/step (212 steps, draft=0.53ms verify=6.98ms, acc=299/706, tree=0, alt=0, comp=0, copy=0/1)
+[inkmk] run 4/5: prompt=27 toks (19.8ms) | gen=511 toks in 1.591s = 321.2 tok/s (3.11 ms/tok) | 2.41 tok/step (212 steps, draft=0.53ms verify=6.97ms, acc=299/705, tree=0, alt=0, comp=0, copy=0/1)
+[inkmk] run 5/5: prompt=27 toks (19.7ms) | gen=511 toks in 1.600s = 319.5 tok/s (3.13 ms/tok) | 2.39 tok/step (214 steps, draft=0.53ms verify=6.95ms, acc=297/701, tree=0, alt=0, comp=0, copy=0/1)
+[inkmk] SUMMARY (5 runs): median=320.4 tok/s | mean=320.5 p10=319.5 p90=321.2
+[kuroshio spec temp=0.6 run 1/3]
+prompt 27 tokens in 0.03s (951 tok/s); 511 tokens decoded at 251.5 tok/s
+speculation: 232 steps, 2.67 drafts verified/step, 1.20 accepted/step, 2.20 tokens/step, 8.76 ms/step
+[kuroshio spec temp=0.6 run 2/3]
+prompt 27 tokens in 0.03s (973 tok/s); 511 tokens decoded at 251.2 tok/s
+speculation: 232 steps, 2.67 drafts verified/step, 1.20 accepted/step, 2.20 tokens/step, 8.77 ms/step
+[kuroshio spec temp=0.6 run 3/3]
+prompt 27 tokens in 0.03s (974 tok/s); 511 tokens decoded at 251.5 tok/s
+speculation: 232 steps, 2.67 drafts verified/step, 1.20 accepted/step, 2.20 tokens/step, 8.76 ms/step
+--- [D] PROSE / KUROSHIO ESSAY (SPEC, temp=0) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.28s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=41 toks (30.4ms) | gen=511 toks in 1.937s = 263.9 tok/s (3.79 ms/tok) | 1.71 tok/step (299 steps, draft=0.53ms verify=5.95ms, acc=212/501, tree=0, alt=0, comp=0, copy=0/0)
+[inkmk] run 2/5: prompt=41 toks (30.0ms) | gen=511 toks in 1.938s = 263.7 tok/s (3.79 ms/tok) | 1.71 tok/step (298 steps, draft=0.53ms verify=5.97ms, acc=213/508, tree=0, alt=0, comp=0, copy=0/0)
+[inkmk] run 3/5: prompt=41 toks (30.0ms) | gen=511 toks in 1.937s = 263.9 tok/s (3.79 ms/tok) | 1.71 tok/step (299 steps, draft=0.52ms verify=5.95ms, acc=212/500, tree=0, alt=0, comp=0, copy=0/0)
+[inkmk] run 4/5: prompt=41 toks (30.0ms) | gen=511 toks in 1.938s = 263.6 tok/s (3.79 ms/tok) | 1.71 tok/step (299 steps, draft=0.53ms verify=5.95ms, acc=212/501, tree=0, alt=0, comp=0, copy=0/0)
+[inkmk] run 5/5: prompt=41 toks (30.0ms) | gen=511 toks in 1.933s = 264.3 tok/s (3.78 ms/tok) | 1.71 tok/step (298 steps, draft=0.53ms verify=5.96ms, acc=213/500, tree=0, alt=0, comp=0, copy=0/0)
+[inkmk] SUMMARY (5 runs): median=263.9 tok/s | mean=263.9 p10=263.6 p90=264.3
+[kuroshio prose temp=0 run 1/3]
+prompt 41 tokens in 0.03s (1303 tok/s); 511 tokens decoded at 204.7 tok/s
+speculation: 311 steps, 1.46 drafts verified/step, 0.65 accepted/step, 1.64 tokens/step, 8.03 ms/step
+[kuroshio prose temp=0 run 2/3]
+prompt 41 tokens in 0.03s (1350 tok/s); 511 tokens decoded at 204.9 tok/s
+speculation: 311 steps, 1.46 drafts verified/step, 0.65 accepted/step, 1.64 tokens/step, 8.02 ms/step
+[kuroshio prose temp=0 run 3/3]
+prompt 41 tokens in 0.03s (1267 tok/s); 511 tokens decoded at 205.3 tok/s
+speculation: 311 steps, 1.46 drafts verified/step, 0.65 accepted/step, 1.64 tokens/step, 8.00 ms/step
+--- [E] PROSE / KUROSHIO ESSAY (SPEC, temp=0.6, seed=42) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.22s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=41 toks (30.4ms) | gen=511 toks in 2.061s = 248.0 tok/s (4.03 ms/tok) | 1.69 tok/step (302 steps, draft=0.53ms verify=6.29ms, acc=209/627, tree=0, alt=0, comp=0, copy=2/1)
+[inkmk] run 2/5: prompt=41 toks (30.0ms) | gen=511 toks in 2.052s = 249.0 tok/s (4.02 ms/tok) | 1.70 tok/step (300 steps, draft=0.53ms verify=6.31ms, acc=211/632, tree=0, alt=0, comp=0, copy=2/1)
+[inkmk] run 3/5: prompt=41 toks (30.0ms) | gen=511 toks in 2.056s = 248.6 tok/s (4.02 ms/tok) | 1.69 tok/step (302 steps, draft=0.53ms verify=6.28ms, acc=209/624, tree=0, alt=0, comp=0, copy=2/1)
+[inkmk] run 4/5: prompt=41 toks (30.0ms) | gen=511 toks in 2.056s = 248.5 tok/s (4.02 ms/tok) | 1.69 tok/step (302 steps, draft=0.53ms verify=6.28ms, acc=209/624, tree=0, alt=0, comp=0, copy=2/1)
+[inkmk] run 5/5: prompt=41 toks (30.0ms) | gen=511 toks in 2.056s = 248.5 tok/s (4.02 ms/tok) | 1.69 tok/step (302 steps, draft=0.53ms verify=6.28ms, acc=209/624, tree=0, alt=0, comp=0, copy=2/1)
+[inkmk] SUMMARY (5 runs): median=248.5 tok/s | mean=248.5 p10=248.0 p90=249.0
+[kuroshio prose temp=0.6 run 1/3]
+prompt 41 tokens in 0.03s (1256 tok/s); 511 tokens decoded at 208.3 tok/s
+speculation: 301 steps, 1.68 drafts verified/step, 0.70 accepted/step, 1.70 tokens/step, 8.15 ms/step
+[kuroshio prose temp=0.6 run 2/3]
+prompt 41 tokens in 0.03s (1321 tok/s); 511 tokens decoded at 207.9 tok/s
+speculation: 301 steps, 1.68 drafts verified/step, 0.70 accepted/step, 1.70 tokens/step, 8.17 ms/step
+[kuroshio prose temp=0.6 run 3/3]
+prompt 41 tokens in 0.03s (1220 tok/s); 511 tokens decoded at 207.2 tok/s
+speculation: 301 steps, 1.68 drafts verified/step, 0.70 accepted/step, 1.70 tokens/step, 8.19 ms/step
+--- [F] MATH / PROOF (SPEC, temp=0) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.92s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=49 toks (35.5ms) | gen=511 toks in 1.586s = 322.3 tok/s (3.10 ms/tok) | 2.35 tok/step (217 steps, draft=0.53ms verify=6.78ms, acc=294/770, tree=0, alt=0, comp=0, copy=3/1)
+[inkmk] run 2/5: prompt=49 toks (35.1ms) | gen=511 toks in 1.586s = 322.2 tok/s (3.10 ms/tok) | 2.35 tok/step (217 steps, draft=0.53ms verify=6.78ms, acc=294/769, tree=0, alt=0, comp=0, copy=3/1)
+[inkmk] run 3/5: prompt=49 toks (35.1ms) | gen=511 toks in 1.587s = 322.1 tok/s (3.10 ms/tok) | 2.35 tok/step (217 steps, draft=0.53ms verify=6.78ms, acc=294/770, tree=0, alt=0, comp=0, copy=3/1)
+[inkmk] run 4/5: prompt=49 toks (35.1ms) | gen=511 toks in 1.587s = 322.0 tok/s (3.11 ms/tok) | 2.35 tok/step (217 steps, draft=0.53ms verify=6.78ms, acc=294/769, tree=0, alt=0, comp=0, copy=3/1)
+[inkmk] run 5/5: prompt=49 toks (35.1ms) | gen=511 toks in 1.586s = 322.1 tok/s (3.10 ms/tok) | 2.35 tok/step (217 steps, draft=0.53ms verify=6.78ms, acc=294/769, tree=0, alt=0, comp=0, copy=3/1)
+[inkmk] SUMMARY (5 runs): median=322.1 tok/s | mean=322.1 p10=322.0 p90=322.3
+[kuroshio math temp=0 run 1/3]
+prompt 49 tokens in 0.03s (1490 tok/s); 511 tokens decoded at 254.1 tok/s
+speculation: 236 steps, 2.65 drafts verified/step, 1.17 accepted/step, 2.17 tokens/step, 8.52 ms/step
+[kuroshio math temp=0 run 2/3]
+prompt 49 tokens in 0.03s (1540 tok/s); 511 tokens decoded at 254.2 tok/s
+speculation: 236 steps, 2.65 drafts verified/step, 1.17 accepted/step, 2.17 tokens/step, 8.52 ms/step
+[kuroshio math temp=0 run 3/3]
+prompt 49 tokens in 0.03s (1535 tok/s); 511 tokens decoded at 254.5 tok/s
+speculation: 236 steps, 2.65 drafts verified/step, 1.17 accepted/step, 2.17 tokens/step, 8.51 ms/step
+--- [G] CODE EDIT / REFACTOR (SPEC, temp=0) ---
+inkmk: GPU=NVIDIA GeForce RTX 5090 SMs=170 maxSmem=99KB CC=12.0
+inkmk: built lossless W12 for 24 layers (total escapes=56403, saves 0.65 GB/pass)
+inkmk: built NVFP4 DSpark drafter (3 layers=139MB, unembed=259MB, L2-resident M=28.8MB)
+inkmk: ready — 20.69 GiB used, 10.67 GiB free
+inkmk: loaded 876 tensors (19.53 GB) in 4.50s (w12=true, draft=true)
+[inkmk] run 1/5: prompt=569 toks (389.6ms) | gen=511 toks in 1.263s = 404.7 tok/s (2.47 ms/tok) | 3.45 tok/step (148 steps, draft=0.49ms verify=8.03ms, acc=363/716, tree=0, alt=0, comp=0, copy=79/18)
+[inkmk] run 2/5: prompt=569 toks (389.5ms) | gen=511 toks in 1.257s = 406.6 tok/s (2.46 ms/tok) | 3.48 tok/step (147 steps, draft=0.49ms verify=8.05ms, acc=364/713, tree=0, alt=0, comp=0, copy=79/18)
+[inkmk] run 3/5: prompt=569 toks (389.5ms) | gen=511 toks in 1.261s = 405.3 tok/s (2.47 ms/tok) | 3.48 tok/step (147 steps, draft=0.49ms verify=8.08ms, acc=364/724, tree=0, alt=0, comp=0, copy=79/18)
+[inkmk] run 4/5: prompt=569 toks (389.7ms) | gen=511 toks in 1.261s = 405.1 tok/s (2.47 ms/tok) | 3.48 tok/step (147 steps, draft=0.50ms verify=8.08ms, acc=364/723, tree=0, alt=0, comp=0, copy=79/18)
+[inkmk] run 5/5: prompt=569 toks (389.6ms) | gen=511 toks in 1.263s = 404.6 tok/s (2.47 ms/tok) | 3.45 tok/step (148 steps, draft=0.49ms verify=8.04ms, acc=363/716, tree=0, alt=0, comp=0, copy=79/18)
+[inkmk] SUMMARY (5 runs): median=405.1 tok/s | mean=405.3 p10=404.6 p90=406.6
+[kuroshio edit temp=0 run 1/3]
+prompt 569 tokens in 0.15s (3806 tok/s); 511 tokens decoded at 351.4 tok/s
+speculation: 148 steps, 3.68 drafts verified/step, 2.45 accepted/step, 3.45 tokens/step, 9.82 ms/step
+[kuroshio edit temp=0 run 2/3]
+prompt 569 tokens in 0.15s (3866 tok/s); 511 tokens decoded at 351.9 tok/s
+speculation: 148 steps, 3.68 drafts verified/step, 2.45 accepted/step, 3.45 tokens/step, 9.81 ms/step
+[kuroshio edit temp=0 run 3/3]
+prompt 569 tokens in 0.15s (3724 tok/s); 511 tokens decoded at 345.9 tok/s
+speculation: 148 steps, 3.68 drafts verified/step, 2.45 accepted/step, 3.45 tokens/step, 9.98 ms/step
+
+=== ALL BENCHMARKS & CERTIFICATIONS COMPLETE ===
